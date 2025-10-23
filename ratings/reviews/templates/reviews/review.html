@@ -1,0 +1,14 @@
+{% extends "reviews/base.html" %}
+
+{% block title %}
+    Tu opinión
+{% endblock %}
+
+{% block content %}
+    <h1>Dejanos tu opinión</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enviar</button>
+    </form>
+{% endblock %}

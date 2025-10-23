@@ -1,0 +1,38 @@
+{% extends 'formacion/base.html' %}
+{% block title %}Cursos{% endblock %}
+
+{% block content %}
+  <!-- botón "Nuevo" -->
+  <div class="top">
+    <h1 style="margin:0;">Cursos</h1>
+    <a class="btn btn-primary" href="{% url 'formacion:curso-crear' %}">+ Nuevo curso</a>
+  </div>
+
+  <!-- Tabla de cursos -->
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Proveedor</th>
+        <th>Duración (h)</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cursos %}
+        <tr>
+          <td>{{ c.nombre }}</td>
+          <td>{{ c.proveedor|default:"—" }}</td>
+          <td>{{ c.duracion_horas }}</td>
+          <td>
+            <a class="btn" href="{% url 'formacion:curso-editar' c.pk %}">Editar</a>
+            <a class="btn btn-danger" href="{% url 'formacion:curso-eliminar' c.pk %}">Eliminar</a>
+          </td>
+        </tr>
+      {% empty %}
+        <!-- Si no hay cursos, ver este mensaje -->
+        <tr><td colspan="4">No hay cursos todavía.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

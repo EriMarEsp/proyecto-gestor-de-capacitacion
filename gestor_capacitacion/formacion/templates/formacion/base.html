@@ -1,0 +1,29 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestor de capacitación{% endblock %}</title>
+    
+  <!-- estilos -->
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; background:#f6f6f6; color:#222; }
+    .box { background: white; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+    .fila { margin-bottom: 8px; }
+    a { color: #0a58ca; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn { display:inline-block; padding:6px 10px; border:1px solid #ddd; border-radius:6px; background:#fff; }
+    .btn-primary { background:#0a58ca; color:#fff; border-color:#0a58ca; }
+    .btn-danger { background:#dc3545; color:#fff; border-color:#dc3545; }
+    .tabla { width:100%; border-collapse: collapse; }
+    .tabla th, .tabla td { padding: 8px; border-bottom:1px solid #eee; text-align:left; }
+    .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  </style>
+</head>
+<body>
+  <!-- Bloque de contenido que cambiará en cada página -->
+  <div class="box">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html> 

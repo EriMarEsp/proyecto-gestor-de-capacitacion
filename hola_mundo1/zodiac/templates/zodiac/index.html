@@ -1,0 +1,22 @@
+<!DOCTYPE html>  <!-- Indica que usamos HTML5 -->
+<html lang="en"> <!-- Idioma del documento: importante para accesibilidad y SEO -->
+<head>
+    <meta charset="UTF-8">  <!-- Soporta tildes/ñ correctamente -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que sea responsive en móviles -->
+    <title>Document</title> 
+</head>
+<body>
+    <!--
+    <p>{{mensaje}}</p>
+    <p>{{mensaje2}}</p>
+    <p>{{signos}}</p>
+    -->
+    {% include 'zodiac/includes/header.html' %}
+
+    <ul>
+        {% for signo in signos %}
+            <li><a href="{% url 'get-by-name' signo %}">{{signo | title}}</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
